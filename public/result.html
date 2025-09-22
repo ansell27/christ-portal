@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Exam Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    body {
+      font-family: 'Public Sans', 'Noto Sans', sans-serif;
+      background-color: #e6f4ff;
+    }
+	 /* DROPDOWN STYLES */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #f9f9f9;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+      z-index: 1;
+      border-radius: 4px;
+      top: 100%;
+      left: 0;
+    }
+
+    .dropdown-content a {
+      color: black;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      font-weight: normal;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f1f1f1;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    nav .register-btn {
+      background: #5b5bd6;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+
+    /* Dashboard Nav */
+    .topnav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .topnav .logo {
+      font-weight: bold;
+      font-size: 20px;
+      color: #0d141c;
+    }
+
+    .topnav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 30px;
+    }
+
+    .topnav ul li a {
+      text-decoration: none;
+      color: #49739c;
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .topnav ul li a:hover {
+      color: #0d141c;
+    }
+  </style>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const token = localStorage.getItem('token');
+    const role = localStorage.getItem('role');
+
+    // Simple check: if no token or wrong role, redirect to login
+    if (!token) {
+      alert('You are not logged in!');
+      window.location.href = 'login.html';
+      return;
+    }
+    
+    // For the admin page, check if the role is 'admin'
+    if (window.location.pathname.includes('admin.html') && role !== 'admin') {
+      alert('You do not have permission to view this page.');
+      window.location.href = 'dashboard.html'; // Or any other default page
+    }
+    
+    // For the faculty page, check if the role is 'faculty' or 'admin'
+    if (window.location.pathname.includes('faculty.html') && role !== 'faculty' && role !== 'admin') {
+      alert('You do not have permission to view this page.');
+      window.location.href = 'dashboard.html';
+    }
+
+  });
+</script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Dashboard Top Nav -->
+  <div class="topnav">
+    <img src="C:\Users\Ansell Abrahan\OneDrive\Pictures\Screenshots\Screenshot 2025-07-11 122619.png" alt="Christ University Logo">
+
+    <ul>
+       <li class="dropdown">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <div class="dropdown-content">
+          <a href="admin.html" >Admin Dashboard</a>
+          <a href="faculty.html" >Faculty Dashboard</a>
+        </div>
+      </li>
+      <li><a href="#">About Us</a></li>
+      <li style="position: relative;">
+        <a href="#">Services ▼</a>
+        <ul style="position: absolute; display: none; top: 100%; left: 0; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1); border-radius: 6px; overflow: hidden; min-width: 180px; z-index: 1000;">
+          <li><a href="live.html" style="display: block; padding: 10px 15px; color: #49739c; text-decoration: none;">Go to Lab Exam Monitor</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Courses</a></li>
+      <li><a href="#">Exams</a></li>
+    </ul>
+  </div>
+
+  <header class="flex items-center justify-between border-b border-[#e7edf4] px-10 py-3">
+    <div class="flex items-center gap-4 text-[#0d141c]">
+      <svg class="w-4 h-4" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M47.2 24L24 47.2 0.8 24 24 0.8 47.2 24ZM12.2 21h23.6L24 9.2 12.2 21Z" />
+      </svg>
+      <h2 class="text-lg font-bold">Lab Exam Manager</h2>
+    </div>
+    <div class="flex items-center gap-8">
+      <button class="h-10 px-2.5 bg-[#e7edf4] text-sm font-bold rounded-lg">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
+          <path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z" />
+        </svg>
+      </button>
+      <div class="w-10 h-10 rounded-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXu...')"></div>
+    </div>
+  </header>
+
+  <main class="px-10 py-5 flex-1">
+    <section class="max-w-5xl mx-auto">
+      <div class="mb-6">
+        <h1 class="text-[32px] font-bold text-[#0d141c]">Result Management</h1>
+        <p class="text-sm text-[#49739c]">Manage and publish lab exam results for students.</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex flex-wrap gap-3">
+          <button class="h-10 px-4 bg-[#0c7ff2] text-white text-sm font-bold rounded-lg">Compute Results</button>
+          <button class="h-10 px-4 bg-[#e7edf4] text-[#0d141c] text-sm font-bold rounded-lg">Finalize & Lock</button>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button class="h-10 px-4 bg-[#e7edf4] text-[#0d141c] text-sm font-bold rounded-lg">Export (CSV)</button>
+          <button class="h-10 px-4 bg-[#e7edf4] text-[#0d141c] text-sm font-bold rounded-lg">Export (PDF)</button>
+        </div>
+
+        <button class="h-10 px-4 bg-[#0c7ff2] text-white text-sm font-bold rounded-lg">Publish to Student Portal</button>
+      </div>
+
+      <div class="mt-8">
+        <h2 class="text-lg font-bold text-[#0d141c] mb-2">Results Overview</h2>
+        <div class="overflow-x-auto">
+          <table class="min-w-full border border-[#cedbe8] text-sm">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="px-4 py-2 text-left text-[#0d141c]">Student ID</th>
+                <th class="px-4 py-2 text-left text-[#0d141c]">Student Name</th>
+                <th class="px-4 py-2 text-left text-[#0d141c]">Exam 1</th>
+                <th class="px-4 py-2 text-left text-[#0d141c]">Exam 2</th>
+                <th class="px-4 py-2 text-left text-[#0d141c]">Total</th>
+                <th class="px-4 py-2 text-left text-[#0d141c]">Grade</th>
+              </tr>
+            </thead>
+            <tbody class="text-[#49739c]">
+              <tr class="border-t border-[#cedbe8]">
+                <td class="px-4 py-2">12345</td>
+                <td class="px-4 py-2">Alice Johnson</td>
+                <td class="px-4 py-2">85</td>
+                <td class="px-4 py-2">90</td>
+                <td class="px-4 py-2">175</td>
+                <td class="px-4 py-2">A</td>
+              </tr>
+              <!-- Additional rows here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Vanilla JS for hover dropdown
+    const servicesItem = document.querySelectorAll(".topnav ul li")[2];
+    const dropdown = servicesItem.querySelector("ul");
+    servicesItem.addEventListener("mouseover", () => dropdown.style.display = "block");
+    servicesItem.addEventListener("mouseout", () => dropdown.style.display = "none");
+  </script>
+</body>
+</html>

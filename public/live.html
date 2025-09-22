@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab Exam Monitor</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e6f2ff; /* Light blue background */
+    }
+		 /* DROPDOWN STYLES */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #f9f9f9;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+      z-index: 1;
+      border-radius: 4px;
+      top: 100%;
+      left: 0;
+    }
+
+    .dropdown-content a {
+      color: black;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      font-weight: normal;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f1f1f1;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    nav .register-btn {
+      background: #5b5bd6;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    /* Dashboard Nav */
+    .topnav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .topnav .logo {
+      font-weight: bold;
+      font-size: 20px;
+      color: #0d141c;
+    }
+
+    .topnav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 30px;
+    }
+
+    .topnav ul li a {
+      text-decoration: none;
+      color: #49739c;
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .topnav ul li a:hover {
+      color: #0d141c;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+      border-bottom: 1px solid #e7edf4;
+      background-color: white;
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #0d141c;
+    }
+
+    header .logo svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    header h2 {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJc1kMHMu1J2SjixoI79GFkNMgjDDuL0NW0-MXpvGXWT0IBhY_gKyuCimJ0vAJIRcGfzvykM9vVnol0wJ9zBWJ7XhBpECh6kBUMNXknP2XYVL7qidv1zVWNIEqb45nVi2UepAZ_BdT_B5ddMiXqfPh9Kv4NVTgWYxVEAl9cki2qZhzGWc6GDGfA8kdLzdhH7NcHJ7LzJstqrwQWtz24bE6O_90j1iP4UazsHdls7xFSNUlAPyvB4ldS87thpgaIr64f_xyO_dMT78K');
+      background-size: cover;
+      background-position: center;
+      border-radius: 50%;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 0 40px;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: bold;
+      color: #0d141c;
+      margin-bottom: 5px;
+      padding-top: 20px;
+    }
+
+    .subtitle {
+      color: #49739c;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      background-color: #e7edf4;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #0d141c;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #f8fafc;
+      border: 1px solid #cedbe8;
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: left;
+      border-top: 1px solid #cedbe8;
+      font-size: 14px;
+    }
+
+    th {
+      background-color: #f8fafc;
+      font-weight: 500;
+      color: #0d141c;
+    }
+
+    td {
+      color: #49739c;
+    }
+
+    .status-btn {
+      background-color: #e7edf4;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      color: #0d141c;
+      font-weight: 500;
+      width: 100%;
+      text-align: center;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dashboard Top Nav -->
+  <div class="topnav">
+<img src="C:\Users\Ansell Abrahan\OneDrive\Pictures\Screenshots\Screenshot 2025-07-11 122619.png" alt="Christ University Logo">
+        <ul>
+      <li class="dropdown">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <div class="dropdown-content">
+          <a href="admin.html" >Admin Dashboard</a>
+          <a href="faculty.html" >Faculty Dashboard</a>
+        </div>
+      </li>
+      <li><a href="#">About Us</a></li>
+      <li style="position: relative;">
+  <a href="#">Services ▼</a>
+  <ul style="position: absolute; display: none; top: 100%; left: 0; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1); border-radius: 6px; overflow: hidden; min-width: 180px; z-index: 1000;">
+    <li><a href="result.html" style="display: block; padding: 10px 15px; color: #49739c; text-decoration: none;">Go to Lab Exam Manager</a></li>
+  </ul>
+</li>
+<script>
+  // Vanilla JS for hover dropdown
+  const servicesItem = document.querySelectorAll(".topnav ul li")[2];
+  const dropdown = servicesItem.querySelector("ul");
+  servicesItem.addEventListener("mouseover", () => dropdown.style.display = "block");
+  servicesItem.addEventListener("mouseout", () => dropdown.style.display = "none");
+</script>
+
+      <li><a href="#">Courses</a></li>
+      <li><a href="#">Exams</a></li>
+    </ul>
+  </div>
+
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z"/>
+      </svg>
+      <h2>Lab Exam Monitor</h2>
+    </div>
+    <div class="avatar"></div>
+  </header>
+
+  <div class="container">
+    <div class="title">Live Exam Monitoring</div>
+    <div class="subtitle">Real-time updates on student progress and faculty assessments.</div>
+
+    <div class="filters">y
+      <button class="filter-btn">Filter by Faculty <span>▼</span></button>
+      <button class="filter-btn">Filter by Exam <span>▼</span></button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Faculty Assigned</th>
+          <th>Mark Entered</th>
+          <th>Timestamp</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Liam Harper</td>
+          <td>Dr. Evelyn Reed</td>
+          <td>85</td>
+          <td>10:30 AM</td>
+          <td><button class="status-btn">Entered</button></td>
+        </tr>
+        <tr>
+          <td>Olivia Bennett</td>
+          <td>Dr. Charles Foster</td>
+          <td>92</td>
+          <td>10:35 AM</td>
+          <td><button class="status-btn">Entered</button></td>
+        </tr>
+        <tr>
+          <td>Noah Carter</td>
+          <td>Dr. Evelyn Reed</td>
+          <td>78</td>
+          <td>10:40 AM</td>
+          <td><button class="status-btn">Entered</button></td>
+        </tr>
+        <tr>
+          <td>Isabella Wright</td>
+          <td>Dr. Charles Foster</td>
+          <td>Missing</td>
+          <td>11:05 AM</td>
+          <td><button class="status-btn">Missing</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

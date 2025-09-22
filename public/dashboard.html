@@ -1,0 +1,99 @@
+<!DOCTYPE html> 
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <title>Dashboard - Christ University</title>
+      <style> 
+body { 
+font-family: Arial, sans-serif; background-color: #aab4e7; 
+/* Outer frame blue */
+ margin: 0; }
+ /* NAVIGATION */ 
+nav { display: flex; justify-content: space-between; align-items: center; background: #dce6f5; /* Lighter nav */ padding: 10px 30px; position: fixed; top: 0; left: 0; right: 0; z-index: 2000; height: 70px; } 
+nav img { width: 80px; } 
+nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+ nav ul li { position: relative; }
+ nav ul li a { text-decoration: none; font-weight: bold; color: #000; cursor: pointer; } 
+/* DROPDOWN STYLES */ .dropdown { position: relative; display: inline-block; } .dropdown-content { display: none; position: absolute; background-color: #f9f9f9; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 1; border-radius: 4px; top: 100%; left: 0; } .dropdown-content a { color: black; padding: 12px 16px; text-decoration: none; display: block; font-weight: normal; } .dropdown-content a:hover { background-color: #f1f1f1; } .dropdown:hover .dropdown-content { display: block; } nav .register-btn { background: #5b5bd6; color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none; } /* PAGE SYSTEM */ .page { display: none; } .page.active { display: block; } /* HOME PAGE STYLES */ .home-page { padding-top: 90px; } .content { display: flex; justify-content: space-around; align-items: flex-start; padding: 60px 40px; } .content-left { max-width: 500px; text-align: center; } .content-left h2 { margin: 0 0 10px; font-size: 28px; color: #3f3dbd; /* Engineering word */ } .content-left img.logo { width: 200px; margin-bottom: 20px; } .content-left h1 { margin-top: 0; margin-bottom: 20px; font-size: 36px; color: #3f3dbd; /* Christ blue */ } .content-left p { line-height: 1.5; } .content-right { text-align: center; } .actions { display: flex; justify-content: center; gap: 30px; /* Space between buttons */ margin-bottom: 30px; /* Space below buttons and above images */ } .actions button { background: #5b5bd6; color: white; padding: 12px 24px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; min-width: 150px; } .content-right img { width: 300px; margin: 10px; border-radius: 8px; } /* ADMIN PAGE STYLES */ .admin-page { background-color: #dce6f5; } .admin-page .sidebar { position: fixed; top: 90px; /* below header */ left: 0; width: 140px; height: calc(100% - 90px); background-color: #5b5bd6; color: #fff; display: flex; flex-direction: column; align-items: center; padding: 20px 10px; z-index: 1200; } .admin-page .sidebar a { color: #fff; text-decoration: none; margin: 8px 0; display: block; width: 100%; text-align: center; padding: 8px; border-radius: 4px; transition: background 0.3s; font-size: 14px; } .admin-page .sidebar a:hover { background-color: #3b3bb3; } .admin-page .content-wrapper { margin-left: 140px; padding-top: 90px; } .admin-page .slideshow-container { position: relative; z-index: 1000; width: 100%; height: 300px; overflow: hidden; } .admin-page .slides { display: flex; width: calc(200%); height: 100%; animation: slide 8s infinite; } .admin-page .slides img { width: 50%; height: 100%; object-fit: cover; } @keyframes slide { 0% { transform: translateX(0); } 45% { transform: translateX(0); } 50% { transform: translateX(-50%); } 95% { transform: translateX(-50%); } 100% { transform: translateX(0); } } .admin-page .main-content { padding: 40px; } .admin-page .main-content h1 { color: #5b5bd6; } .admin-page .main-content p { max-width: 800px; line-height: 1.6; } .admin-page .cards { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px; } .admin-page .card { background: #aab4e7; color: #000; padding: 20px; border-radius: 8px; width: 160px; text-align: center; cursor: pointer; transition: background 0.3s; font-size: 14px; } .admin-page .card:hover { background: #5b5bd6; color: #fff; } /* FACULTY PAGE STYLES */ .faculty-page { background-color: #dce6f5; } .faculty-page .sidebar { position: fixed; top: 90px; left: 0; width: 140px; height: calc(100% - 90px); background-color: #5b5bd6; color: #fff; display: flex; flex-direction: column; align-items: center; padding: 20px 10px; z-index: 1200; } .faculty-page .sidebar a { color: #fff; text-decoration: none; margin: 8px 0; display: block; width: 100%; text-align: center; padding: 8px; border-radius: 4px; transition: background 0.3s; font-size: 14px; } .faculty-page .sidebar a:hover { background-color: #3b3bb3; } .faculty-page .content-wrapper { margin-left: 140px; padding-top: 90px; } .faculty-page .main-content { padding: 40px; } .faculty-page .main-content h1 { color: #5b5bd6; } .faculty-page .main-content p { max-width: 800px; line-height: 1.6; } .faculty-page .cards { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px; } .faculty-page .card { background: #aab4e7; color: #000; padding: 20px; border-radius: 8px; width: 160px; text-align: center; cursor: pointer; transition: background 0.3s; font-size: 14px; } .faculty-page .card:hover { background: #5b5bd6; color: #fff; } /* LAB EXAM MONITOR PAGE STYLES */ .lab-monitor-page { background-color: #dce6f5; padding-top: 90px; } .lab-monitor-page .main-content { padding: 40px; } .lab-monitor-page .main-content h1 { color: #5b5bd6; } .lab-monitor-page .main-content p { max-width: 800px; line-height: 1.6; } .lab-monitor-page .back-btn { background: #5b5bd6; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin-bottom: 20px; } /* RESULT MANAGEMENT PAGE STYLES */ .result-management-page { background-color: #dce6f5; padding-top: 90px; } .result-management-page .main-content { padding: 40px; } .result-management-page .main-content h1 { color: #5b5bd6; } .result-management-page .main-content p { max-width: 800px; line-height: 1.6; } .result-management-page .back-btn { background: #5b5bd6; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin-bottom: 20px; } </style>
+   </head>
+   <body>
+      <!-- NAVIGATION --> 
+<nav>
+   <img src="C:\Users\Ansell Abrahan\OneDrive\Pictures\Screenshots\Screenshot 2025-07-04 124105.png" alt="Christ University Logo"> 
+   <ul>
+      <li class="dropdown">
+         <a href="#" onclick="showPage('home')">Home</a> 
+         <div class="dropdown-content"> 
+            <a href="admin.html">Admin Dashboard</a> 
+            <a href="faculty.html">Faculty Dashboard</a> 
+         </div>
+      </li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Library</a></li>
+      <li class="dropdown">
+         <a href="#">Services</a> 
+         <div class="dropdown-content"> 
+            <a href="live.html">Lab Exam Monitor</a> 
+            <a href="result.html">Result Management</a> 
+         </div>
+      </li>
+      <li><a href="#">Courses</a></li>
+      <li><a href="#">Exams</a></li>
+   </ul>
+   <a class="register-btn" href="#">Register</a> 
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home-page" class="page home-page active">
+   <div class="content">
+      <div class="content-left">
+         <h2>Engineering</h2>
+         <img class="logo" src="C:\Users\Ansell Abrahan\OneDrive\Pictures\Screenshots\Screenshot 2025-07-04 124105.png" alt="Christ University Logo"> 
+         <h1>Excellence And Service</h1>
+         <p>Christ University's Kengeri Campus...</p>
+      </div>
+      <div class="content-right">
+         <div class="actions"> 
+            <a href="admin.html"><button>ADD FACULTY</button></a> 
+            <a href="faculty.html"><button>ADD STUDENTS</button></a> 
+         </div>
+         <img src="C:\Users\Ansell Abrahan\OneDrive\Pictures\Screenshots\Screenshot 2025-07-11 120907.png" alt="Campus Image 1"> 
+         <img src="C:\Users\Ansell Abrahan\OneDrive\Pictures\Screenshots\Screenshot 2025-07-11 120700.png" alt="Campus Image 2"> 
+      </div>
+   </div>
+</div>
+
+<!-- FACULTY PAGE -->
+<div id="faculty-page" class="page faculty-page">
+   <div class="sidebar"> 
+      <a href="/">← Back to Home</a> 
+      <a href="/admin">← Back to Admin</a> 
+      <a href="/faculty">Dashboard Home</a> 
+      <a href="#">My Classes</a> 
+      <a href="#">Exam Invigilation</a> 
+      <a href="#">Upload Marks</a> 
+      <a href="#">Attendance</a> 
+      <a href="#">Question Papers</a> 
+      <a href="#">Announcements</a> 
+      <a href="#">Profile</a> 
+   </div>
+   <div class="content-wrapper">
+      <div class="main-content">
+         <h1>Faculty Dashboard</h1>
+         <p>Welcome to your Faculty Dashboard...</p>
+         <div class="cards">
+            <div class="card">My Classes</div>
+            <div class="card">Exam Invigilation</div>
+            <div class="card">Upload Marks</div>
+            <div class="card">Attendance</div>
+            <div class="card">Question Papers</div>
+            <div class="card">Announcements</div>
+            <div class="card">Profile</div>
+         </div>
+      </div>
+   </div>
+</div>
+
+      <script> function showPage(pageId) { // Hide all pages const pages = document.querySelectorAll('.page'); pages.forEach(page => page.classList.remove('active')); // Show the selected page const targetPage = document.getElementById(pageId + '-page'); if (targetPage) { targetPage.classList.add('active'); } } // Set home page as default document.addEventListener('DOMContentLoaded', function() { showPage('home'); }); </script> 
+   </body>
+</html>
